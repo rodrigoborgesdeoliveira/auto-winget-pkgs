@@ -1001,6 +1001,8 @@
     {
       "parameters": {
         "url": "=https://api.github.com/repos/musescore/MuseScore/releases/tags/{{ $json.id.split('/').last() }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubOAuth2Api",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -1010,11 +1012,19 @@
         1984
       ],
       "id": "c4ad60f1-5872-477a-9368-95075ab5da66",
-      "name": "Get Musescore release"
+      "name": "Get Musescore release",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "AxtvUCvIL1uSAmcU",
+          "name": "GitHub account"
+        }
+      }
     },
     {
       "parameters": {
         "url": "=https://api.github.com/repos/Kong/insomnia/releases/tags/{{ $json.id.split('/').last() }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubOAuth2Api",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -1024,7 +1034,13 @@
         1632
       ],
       "id": "59b2db6c-edf3-4adb-aace-3fc2ab20d330",
-      "name": "Get Insomnia release"
+      "name": "Get Insomnia release",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "AxtvUCvIL1uSAmcU",
+          "name": "GitHub account"
+        }
+      }
     },
     {
       "parameters": {
@@ -1182,6 +1198,8 @@
     {
       "parameters": {
         "url": "=https://api.github.com/repos/stoplightio/studio/releases/tags/{{ $json.id.split('/').last() }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubOAuth2Api",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -1191,7 +1209,13 @@
         2768
       ],
       "id": "1fd862b1-5ff4-4aa9-af67-8d19754654f3",
-      "name": "Get Stoplight Studio release"
+      "name": "Get Stoplight Studio release",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "AxtvUCvIL1uSAmcU",
+          "name": "GitHub account"
+        }
+      }
     },
     {
       "parameters": {
@@ -1240,6 +1264,8 @@
     {
       "parameters": {
         "url": "=https://api.github.com/repos/adventuregamestudio/ags/releases/tags/{{ $json.id.split('/').last() }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubOAuth2Api",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -1249,7 +1275,13 @@
         3024
       ],
       "id": "2bd007e4-53c2-42cb-b587-094b61d8186a",
-      "name": "Get AGS release"
+      "name": "Get AGS release",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "AxtvUCvIL1uSAmcU",
+          "name": "GitHub account"
+        }
+      }
     },
     {
       "parameters": {
@@ -1383,6 +1415,8 @@
     {
       "parameters": {
         "url": "=https://api.github.com/repos/mongodb-js/compass/releases/tags/{{ $json.id.split('/').last() }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubOAuth2Api",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -1392,7 +1426,13 @@
         1072
       ],
       "id": "8d0b64f9-1aa2-4d5c-83a3-e3d0b7e83d4c",
-      "name": "Get MongoDB Compass release"
+      "name": "Get MongoDB Compass release",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "AxtvUCvIL1uSAmcU",
+          "name": "GitHub account"
+        }
+      }
     },
     {
       "parameters": {
@@ -1720,7 +1760,7 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "7bffb6d1-a2ea-4d6e-b69c-8011bece5fe9",
+  "versionId": "e2e4c0fb-a878-4f0d-87a8-20eef632af36",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "38effe97d9c69a307e3a2c0f9bf2e01678b117909ebda52281919e75b647e6fc"
