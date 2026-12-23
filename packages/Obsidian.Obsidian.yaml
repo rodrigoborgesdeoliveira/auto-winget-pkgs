@@ -1,0 +1,14 @@
+installer:
+  remove:
+    - AppsAndFeaturesEntries
+    - InstallerLocale
+  matrix:
+    architectures: [x64, arm64]
+    scopes:
+      - Scope: user
+        InstallerSwitches:
+          Custom: /currentuser
+      - Scope: machine
+        InstallerSwitches:
+          Custom: /allusers
+        ElevationRequirement: elevatesSelf

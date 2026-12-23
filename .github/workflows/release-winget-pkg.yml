@@ -37,7 +37,22 @@ jobs:
     needs: sync
 
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check for package overrides
+        id: overrides
+        env:
+          IDENTIFIER: ${{ inputs.identifier }}
+        run: |
+          [[ "$IDENTIFIER" != */* ]] || exit 1
+          if [[ -f "packages/$IDENTIFIER.yaml" ]]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Release package
+        if: steps.overrides.outputs.found != 'true'
         uses: michidk/winget-updater@v1.1.7
         with:
           komac-version: "latest"
@@ -46,6 +61,38 @@ jobs:
           repo: ${{ inputs.repo }}
           url: ${{ inputs.url }}
           version: ${{ inputs.version }}
+
+      - name: Install Komac for custom releases
+        if: steps.overrides.outputs.found == 'true'
+        uses: michidk/run-komac@v2
+        with:
+          komac-version: "2.17.2"
+          args: --version
+
+      - name: Install override dependencies
+        if: steps.overrides.outputs.found == 'true'
+        run: python3 -m pip install -r scripts/requirements.txt
+
+      - name: Generate, customize and submit manifests
+        if: steps.overrides.outputs.found == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.KOMAC_TOKEN }}
+          IDENTIFIER: ${{ inputs.identifier }}
+          REPO: ${{ inputs.repo }}
+          URL_TEMPLATE: ${{ inputs.url }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$VERSION" ]]; then
+            tag=$(gh api "repos/$REPO/releases/latest" --jq .tag_name)
+            VERSION=${tag#v}
+          fi
+          read -r -a urls <<< "$URL_TEMPLATE"
+          output=$(mktemp -d)
+          komac update "$IDENTIFIER" --version "$VERSION" \
+            --urls "${urls[@]//\{VERSION\}/$VERSION}" --output "$output" --exit
+          python3 scripts/customize.py "$output" "packages/$IDENTIFIER.yaml"
+          komac submit "$output" --yes
 
   cleanup:
     name: Clean up lingering branches
