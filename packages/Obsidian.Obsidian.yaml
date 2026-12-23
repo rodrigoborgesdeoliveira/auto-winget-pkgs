@@ -12,3 +12,6 @@ installer:
         InstallerSwitches:
           Custom: /allusers
         ElevationRequirement: elevatesSelf
+
+defaultLocale:
+  releaseNotes: obsidian
