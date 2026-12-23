@@ -12,7 +12,7 @@ identifier used by n8n. No changes to the workflow inputs are needed.
 
 For configured packages, the release job resolves the version from the latest
 GitHub release unless a version is supplied. It expands `{VERSION}` in the URL,
-runs Komac 2.17.2 with `--output` and `--exit`, edits the installer manifest,
+runs Komac 2.17.2 with `--output` and `--exit`, applies the configured overrides,
 then submits the full manifest directory with `komac submit --yes`.
 
 The `installer` section supports three optional operations, applied in order.
@@ -33,6 +33,19 @@ installer:
   set:
     UpgradeBehavior: install
 ```
+
+### Obsidian release notes
+
+The Obsidian configuration also sets `defaultLocale.releaseNotes` to `obsidian`.
+This replaces `ReleaseNotes` and `ReleaseNotesUrl` in the English default locale
+using the [Obsidian Atom feed](https://obsidian.md/changelog.xml). Desktop
+permalinks include the exact patch version even when the title omits it.
+
+The script prefers public desktop notes and falls back to early access for the
+same version. It converts HTML to plain text and trims long notes at the last
+complete bullet within WinGet's 10,000-character limit. The changelog link
+stays in `ReleaseNotesUrl`. If the feed is unavailable or no entry matches,
+the workflow warns and keeps both fields from Komac.
 
 ## Testing overrides locally
 
